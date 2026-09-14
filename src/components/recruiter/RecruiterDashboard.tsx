@@ -94,18 +94,18 @@ export const RecruiterDashboard: React.FC = () => {
         <div className="space-y-6" id="recruiter-drives-overview">
           
           {/* Top Banner & Metrics */}
-          <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl text-white p-6 shadow-xl border border-slate-800 relative overflow-hidden" id="recruiter-profile-card">
+          <div className="ambient-hero-banner rounded-3xl text-white p-6 shadow-xs border border-[#1C2436] relative overflow-hidden" id="recruiter-profile-card">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex items-center space-x-4">
                 <img
                   src={currentCompany.logo}
                   alt={currentCompany.name}
-                  className="w-16 h-16 rounded-2xl object-cover border border-white/20 bg-white shadow-md shrink-0"
+                  className="w-16 h-16 rounded-2xl object-cover border border-[#1C2436] bg-white shadow-xs shrink-0"
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h1 className="text-xl font-bold text-white tracking-tight">{currentCompany.name} Recruiter Studio</h1>
-                    <span className="px-2.5 py-0.5 bg-indigo-500/20 text-indigo-300 text-xs font-semibold rounded-full border border-indigo-400/30">
+                    <span className="px-2.5 py-0.5 backdrop-blur-md bg-[#0D9488]/15 text-[#5EEAD4] text-xs font-semibold rounded-full border border-[#14B8A6]/30">
                       {currentCompany.tier}
                     </span>
                   </div>
@@ -122,17 +122,17 @@ export const RecruiterDashboard: React.FC = () => {
                 <button
                   onClick={() => setRecruiterActiveSection('settings')}
                   id="recruiter-nav-to-settings-btn"
-                  className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold border border-slate-700 transition flex items-center space-x-1.5"
+                  className="px-3.5 py-2 bg-slate-800/80 hover:bg-slate-700/80 text-white rounded-xl text-xs font-semibold border border-slate-700/80 transition flex items-center space-x-1.5 shadow-xs"
                   title="Recruiter Account Settings"
                 >
-                  <Settings className="w-4 h-4 text-indigo-400" />
+                  <Settings className="w-4 h-4 text-emerald-400" />
                   <span>Account Settings</span>
                 </button>
 
                 <button
                   onClick={() => exportApplicantsCSV()}
                   id="export-applicants-csv-btn"
-                  className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold border border-slate-700 transition flex items-center space-x-1.5"
+                  className="px-3.5 py-2 bg-slate-800/80 hover:bg-slate-700/80 text-white rounded-xl text-xs font-semibold border border-slate-700/80 transition flex items-center space-x-1.5 shadow-xs"
                 >
                   <Download className="w-4 h-4 text-slate-300" />
                   <span>Export Pipeline CSV</span>
@@ -141,7 +141,7 @@ export const RecruiterDashboard: React.FC = () => {
                 <button
                   onClick={() => setIsCreateDriveOpen(true)}
                   id="open-create-drive-btn"
-                  className="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-600/30 transition flex items-center space-x-1.5"
+                  className="px-5 py-2 bg-[#0D9488] hover:bg-[#0F766E] text-white rounded-xl text-xs font-bold shadow-xs transition flex items-center space-x-1.5"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Post New Campus Drive</span>
@@ -151,19 +151,19 @@ export const RecruiterDashboard: React.FC = () => {
 
             {/* Quick Metric Stats */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-slate-800 text-xs">
-              <div className="bg-slate-800/50 p-3 rounded-xl border border-slate-700/50">
+              <div className="bg-[#0F1420]/80 p-3 rounded-xl border border-[#1C2436] shadow-xs">
                 <span className="text-slate-400 block text-[11px]">Active Campus Drives</span>
                 <span className="text-lg font-bold text-white mt-0.5 block">{companyDrives.length}</span>
               </div>
-              <div className="bg-slate-800/50 p-3 rounded-xl border border-slate-700/50">
+              <div className="bg-[#0F1420]/80 p-3 rounded-xl border border-[#1C2436] shadow-xs">
                 <span className="text-slate-400 block text-[11px]">Total Candidate Pool</span>
                 <span className="text-lg font-bold text-white mt-0.5 block">{companyApplications.length}</span>
               </div>
-              <div className="bg-slate-800/50 p-3 rounded-xl border border-slate-700/50">
+              <div className="bg-[#0F1420]/80 p-3 rounded-xl border border-[#1C2436] shadow-xs">
                 <span className="text-slate-400 block text-[11px]">Offers Extended</span>
                 <span className="text-lg font-bold text-emerald-400 mt-0.5 block">{totalOffersIssued}</span>
               </div>
-              <div className="bg-slate-800/50 p-3 rounded-xl border border-slate-700/50">
+              <div className="bg-[#0F1420]/80 p-3 rounded-xl border border-[#1C2436] shadow-xs">
                 <span className="text-slate-400 block text-[11px]">Accepted & Secured Placed</span>
                 <span className="text-lg font-bold text-emerald-300 mt-0.5 block">{totalPlacedCount}</span>
               </div>

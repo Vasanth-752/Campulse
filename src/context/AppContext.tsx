@@ -98,6 +98,14 @@ interface AppContextType {
     industry?: string;
     ssoProvider?: 'Google' | 'Microsoft' | 'Campus SSO' | 'Standard';
   }) => void;
+  loginPlacementCell: (details: {
+    name?: string;
+    email: string;
+    department?: string;
+    designation?: string;
+    employeeId?: string;
+    ssoProvider?: 'Google' | 'Microsoft' | 'Campus SSO' | 'Standard';
+  }) => void;
   logout: () => void;
   switchRole: (role: UserRole, targetId?: string) => void;
   ssoLogin: (provider: 'Google' | 'Microsoft' | 'Campus SSO', role: UserRole) => void;
@@ -183,13 +191,17 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-const STORAGE_KEY = 'campusync_placement_data_v1';
+const STORAGE_KEY = 'campulse_placement_data_v1';
+
+const getSavedStorage = (suffix: string) => {
+  return localStorage.getItem(`${STORAGE_KEY}_${suffix}`);
+};
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Theme state
   const [theme, setThemeState] = useState<'light' | 'dark'>(() => {
     try {
-      const savedTheme = localStorage.getItem('campusync_theme');
+      const savedTheme = localStorage.getItem('campulse_theme');
       if (savedTheme === 'light' || savedTheme === 'dark') {
         return savedTheme;
       }
@@ -211,7 +223,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       } else {
         document.documentElement.classList.remove('dark');
       }
-      localStorage.setItem('campusync_theme', theme);
+      localStorage.setItem('campulse_theme', theme);
     } catch {
       // ignore
     }
@@ -233,42 +245,42 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Load state from localStorage or fallback to defaults
   const [currentUser, setCurrentUser] = useState<User>(() => {
-    const saved = localStorage.getItem(`${STORAGE_KEY}_user`);
+    const saved = getSavedStorage('user');
     return saved ? JSON.parse(saved) : INITIAL_USERS[0];
   });
 
   const [students, setStudents] = useState<Student[]>(() => {
-    const saved = localStorage.getItem(`${STORAGE_KEY}_students`);
+    const saved = getSavedStorage('students');
     return saved ? JSON.parse(saved) : INITIAL_STUDENTS;
   });
 
   const [companies] = useState<Company[]>(() => {
-    const saved = localStorage.getItem(`${STORAGE_KEY}_companies`);
+    const saved = getSavedStorage('companies');
     return saved ? JSON.parse(saved) : INITIAL_COMPANIES;
   });
 
   const [drives, setDrives] = useState<Drive[]>(() => {
-    const saved = localStorage.getItem(`${STORAGE_KEY}_drives`);
+    const saved = getSavedStorage('drives');
     return saved ? JSON.parse(saved) : INITIAL_DRIVES;
   });
 
   const [applications, setApplications] = useState<Application[]>(() => {
-    const saved = localStorage.getItem(`${STORAGE_KEY}_applications`);
+    const saved = getSavedStorage('applications');
     return saved ? JSON.parse(saved) : INITIAL_APPLICATIONS;
   });
 
   const [offers, setOffers] = useState<Offer[]>(() => {
-    const saved = localStorage.getItem(`${STORAGE_KEY}_offers`);
+    const saved = getSavedStorage('offers');
     return saved ? JSON.parse(saved) : INITIAL_OFFERS;
   });
 
   const [auditLogs, setAuditLogs] = useState<AuditLog[]>(() => {
-    const saved = localStorage.getItem(`${STORAGE_KEY}_audit`);
+    const saved = getSavedStorage('audit');
     return saved ? JSON.parse(saved) : INITIAL_AUDIT_LOGS;
   });
 
   const [notifications, setNotifications] = useState<NotificationItem[]>(() => {
-    const saved = localStorage.getItem(`${STORAGE_KEY}_notifs`);
+    const saved = getSavedStorage('notifs');
     return saved ? JSON.parse(saved) : INITIAL_NOTIFICATIONS;
   });
 
@@ -443,7 +455,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     pushNotification(
       userId,
       '⚠️ Compulsory Placement Profile Required',
-      'Welcome to CampuSync! Please complete all compulsory profile details (Name, Reg Number, Branch, CGPA, DOB, Year of Passing, Arrears, Backlogs, Skills) in Settings to unlock campus application drives.',
+      'Welcome to CamPulse! Please complete all compulsory profile details (Name, Reg Number, Branch, CGPA, DOB, Year of Passing, Arrears, Backlogs, Skills) in Settings to unlock campus application drives.',
       'system'
     );
   };
@@ -530,6 +542,58 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       `Logged in as ${details.name} representing ${details.companyName}. You can now post drives and evaluate candidates.`,
       'system'
     );
+  };
+
+  // Custom Placement Cell Login / Registration
+  const loginPlacementCell = (details: {
+    name?: string;
+    email: string;
+    department?: string;
+    designation?: string;
+    employeeId?: string;
+    ssoProvider?: 'Google' | 'Microsoft' | 'Campus SSO' | 'Standard';
+  }) => {
+    const cleanEmail = details.email.trim().toLowerCase();
+    const existingAdmin = INITIAL_USERS.find(u => u.role === 'admin' && u.email.toLowerCase() === cleanEmail);
+
+    let adminUser: User;
+    if (existingAdmin) {
+      adminUser = {
+        ...existingAdmin,
+        name: details.name || existingAdmin.name,
+        designation: details.designation || existingAdmin.designation || 'Dean of Placements',
+        department: details.department || existingAdmin.department || 'Central Training & Placement Cell',
+        employeeId: details.employeeId || existingAdmin.employeeId,
+        ssoProvider: details.ssoProvider || existingAdmin.ssoProvider || 'Standard',
+      };
+    } else {
+      const officerName = details.name?.trim() || cleanEmail.split('@')[0].replace(/[._-]/g, ' ')
+        .replace(/\b\w/g, l => l.toUpperCase()) || 'Placement Officer';
+      adminUser = {
+        id: `usr-admin-${Date.now().toString(36)}`,
+        username: cleanEmail.split('@')[0],
+        name: officerName,
+        email: cleanEmail,
+        role: 'admin',
+        designation: details.designation || 'Training & Placement Officer (TPO)',
+        department: details.department || 'Central Training & Placement Cell',
+        employeeId: details.employeeId,
+        ssoProvider: details.ssoProvider || 'Standard',
+        avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
+      };
+    }
+
+    setCurrentUser(adminUser);
+    setIsAuthenticated(true);
+    pushNotification(
+      adminUser.id,
+      '🏛️ Placement Cell Session Active',
+      `Welcome, ${adminUser.name}. Institutional Placement Cell access granted with comprehensive placement drives control and audit monitoring.`,
+      'system'
+    );
+    logAudit('CREATE', 'System', adminUser.id, {
+      summary: `Placement Cell Officer ${adminUser.name} authenticated via ${details.ssoProvider || 'Standard'} credentials.`,
+    });
   };
 
   // Sign out / return to Landing Page
@@ -1634,7 +1698,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
-    link.setAttribute('download', `campuSync_placed_students_roster_${new Date().getFullYear()}.csv`);
+    link.setAttribute('download', `camPulse_placed_students_roster_${new Date().getFullYear()}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1666,7 +1730,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
-    link.setAttribute('download', `campuSync_applicants_report_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute('download', `camPulse_applicants_report_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1700,7 +1764,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const icsString = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//CampuSync//Placement Management Engine//EN',
+      'PRODID:-//CamPulse//Placement Management Engine//EN',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
@@ -1753,6 +1817,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         registerCandidate,
         loginCandidate,
         loginRecruiter,
+        loginPlacementCell,
         logout,
         users: INITIAL_USERS,
         students,

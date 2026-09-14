@@ -450,7 +450,7 @@ Technology: Angular, AWS, Azure, C, C#, C++, CSS, Docker, Express.js, Firebase, 
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`CampuSync AI Server running on http://0.0.0.0:${PORT}`);
+    console.log(`CamPulse AI Server running on http://0.0.0.0:${PORT}`);
   });
 }
 

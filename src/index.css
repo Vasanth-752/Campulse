@@ -1,89 +1,252 @@
 @import "tailwindcss";
 
+@theme {
+  --color-slate-50: #F8F9FC;
+  --color-slate-100: #F1F4F9;
+  --color-slate-200: #E5E9F0;
+  --color-slate-300: #CBD3E1;
+  --color-slate-400: #94A3B8;
+  --color-slate-500: #6F7E95;
+  --color-slate-600: #455268;
+  --color-slate-700: #333F53;
+  --color-slate-800: #1C2436;
+  --color-slate-900: #0B111D;
+  --color-slate-950: #080B11;
+
+  --color-indigo-50: #F2F4FE;
+  --color-indigo-100: #E4E8FD;
+  --color-indigo-200: #D4D9FB;
+  --color-indigo-300: #A5B0F8;
+  --color-indigo-400: #8590F8;
+  --color-indigo-500: #6E7BF5;
+  --color-indigo-600: #3B49DF;
+  --color-indigo-700: #2F3AB2;
+  --color-indigo-800: #262E8A;
+  --color-indigo-900: #1E2368;
+  --color-indigo-950: #141731;
+
+  --color-emerald-50: #F0FDF4;
+  --color-emerald-100: #DCFCE7;
+  --color-emerald-200: #BBF7D0;
+  --color-emerald-300: #86EFAC;
+  --color-emerald-400: #34D399;
+  --color-emerald-500: #10B981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065F46;
+  --color-emerald-900: #064E3B;
+
+  --color-amber-50: #FFFBEB;
+  --color-amber-100: #FEF3C7;
+  --color-amber-200: #FDE68A;
+  --color-amber-300: #FCD34D;
+  --color-amber-400: #FBBF24;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #D97706;
+  --color-amber-700: #C27803;
+  --color-amber-800: #92400E;
+  --color-amber-900: #78350F;
+
+  --color-rose-50: #FFF1F2;
+  --color-rose-100: #FFE4E6;
+  --color-rose-200: #FECDD3;
+  --color-rose-300: #FDA4AF;
+  --color-rose-400: #FB7185;
+  --color-rose-500: #F43F5E;
+  --color-rose-600: #E11D48;
+  --color-rose-700: #BE123C;
+
+  --color-sky-50: #F0F9FF;
+  --color-sky-100: #E0F2FE;
+  --color-sky-200: #BAE6FD;
+  --color-sky-300: #7DD3FC;
+  --color-sky-400: #38BDF8;
+  --color-sky-500: #0EA5E9;
+  --color-sky-600: #0284C7;
+  --color-sky-700: #0369A1;
+}
+
 :root {
-  --color-bg-primary: #f8fafc;
-  --color-bg-secondary: #ffffff;
-  --color-bg-tertiary: #f1f5f9;
-  --color-bg-input: #ffffff;
-  --color-bg-header: #0f172a;
-  --color-bg-header-border: #1e293b;
-  --color-bg-hover: #f1f5f9;
+  /* Surfaces & Neutrals (Porcelain & Obsidian - Light Mode) */
+  --color-bg-primary: #F8F9FC;
+  --color-bg-secondary: #FFFFFF;
+  --color-bg-tertiary: #F1F4F9;
+  --color-bg-elevated: #F1F4F9;
+  --color-bg-input: #FFFFFF;
+  --color-bg-header: #FDFBF7;
+  --color-bg-header-border: #E5E9F0;
+  --color-bg-hover: #F1F4F9;
   
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #64748b;
-  --color-text-subtle: #94a3b8;
+  --color-text-primary: #0B111D;
+  --color-text-secondary: #455268;
+  --color-text-muted: #6F7E95;
+  --color-text-subtle: #8F9EAF;
   
-  --color-border-primary: #e2e8f0;
-  --color-border-secondary: #cbd5e1;
-  --color-border-subtle: #f1f5f9;
+  --color-border-primary: #E5E9F0;
+  --color-border-hairline: #E5E9F0;
+  --color-border-secondary: #CBD3E1;
+  --color-border-active: #CBD3E1;
+  --color-border-subtle: #F1F4F9;
   
-  --color-card-bg: #ffffff;
-  --color-card-border: #e2e8f0;
-  --color-card-header: #f8fafc;
+  --color-card-bg: #FFFFFF;
+  --color-card-border: #E5E9F0;
+  --color-card-header: #F8F9FC;
   
-  --color-accent: #4f46e5;
-  --color-accent-hover: #4338ca;
-  --color-accent-light: #eef2ff;
-  --color-accent-text: #3730a3;
-  --color-accent-border: #c7d2fe;
+  /* Primary Brand & Accents (Royal Iris - Light Mode) */
+  --color-accent: #3B49DF;
+  --color-accent-hover: #2F3AB2;
+  --color-accent-surface: #F2F4FE;
+  --color-accent-light: #F2F4FE;
+  --color-accent-text: #262E8A;
+  --color-accent-border: #D4D9FB;
   
-  --color-badge-bg: #e0e7ff;
-  --color-badge-text: #3730a3;
-  
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  /* Functional & Semantic Tokens - Light Mode */
+  --color-success: #059669;
+  --color-warning: #C27803;
+  --color-danger: #E11D48;
+  --color-info: #0284C7;
+
+  /* The Twilight Veil (Light Mode Subtle Canvas Gradient) */
+  --page-bg: linear-gradient(180deg, #FFFFFF 0%, #F8F9FC 50%, #F1F3FA 100%);
+  --header-bg: linear-gradient(90deg, #FDFBF7 0%, #F8F9FD 50%, #F1F4FD 100%);
+
+  /* Micro-hairlines faint inner rim light */
+  --card-inner-rim: inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+  --banner-spotlight: radial-gradient(600px circle at 50% -20%, rgba(110, 123, 245, 0.15), transparent 70%), #090D16;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+  --shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 4px 6px -2px rgb(0 0 0 / 0.05);
 }
 
 [data-theme="dark"],
 .dark {
-  --color-bg-primary: #0b0f19;
-  --color-bg-secondary: #111827;
-  --color-bg-tertiary: #1e293b;
-  --color-bg-input: #1e293b;
-  --color-bg-header: #070a12;
-  --color-bg-header-border: #1e293b;
-  --color-bg-hover: #1e293b;
+  /* Surfaces & Neutrals (Obsidian - Dark Mode) */
+  --color-bg-primary: #080B11;
+  --color-bg-secondary: #0F1420;
+  --color-bg-tertiary: #161D2E;
+  --color-bg-elevated: #161D2E;
+  --color-bg-input: #161D2E;
+  --color-bg-header: #05070B;
+  --color-bg-header-border: #1C2436;
+  --color-bg-hover: #161D2E;
   
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #94a3b8;
-  --color-text-subtle: #64748b;
+  --color-text-primary: #F5F7FA;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-text-subtle: #475569;
   
-  --color-border-primary: #1f2937;
-  --color-border-secondary: #374151;
-  --color-border-subtle: #1e293b;
+  --color-border-primary: #1C2436;
+  --color-border-hairline: #1C2436;
+  --color-border-secondary: #2B3752;
+  --color-border-active: #2B3752;
+  --color-border-subtle: #161D2E;
   
-  --color-card-bg: #111827;
-  --color-card-border: #1f2937;
-  --color-card-header: #162032;
+  --color-card-bg: #0F1420;
+  --color-card-border: #1C2436;
+  --color-card-header: #121826;
   
-  --color-accent: #6366f1;
-  --color-accent-hover: #818cf8;
-  --color-accent-light: #1e1b4b;
-  --color-accent-text: #c7d2fe;
-  --color-accent-border: #3730a3;
+  /* Primary Brand & Accents (Royal Iris - Dark Mode) */
+  --color-accent: #6E7BF5;
+  --color-accent-hover: #8590F8;
+  --color-accent-surface: #141731;
+  --color-accent-light: #141731;
+  --color-accent-text: #C7CEFC;
+  --color-accent-border: #282F64;
   
-  --color-badge-bg: #1e1b4b;
-  --color-badge-text: #c7d2fe;
-  
+  /* Functional & Semantic Tokens - Dark Mode */
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-danger: #FB7185;
+  --color-info: #38BDF8;
+
+  /* The Executive Canopy (Dark Mode) */
+  --page-bg: #080B11;
+  --header-bg: linear-gradient(90deg, #05070B 0%, #0C1124 50%, #141A36 100%);
+
+  /* Micro-hairlines faint inner rim light on obsidian */
+  --card-inner-rim: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  --banner-spotlight: radial-gradient(600px circle at 50% -20%, rgba(110, 123, 245, 0.15), transparent 70%), #05070B;
+
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
 }
 
 /* Global root styling utilizing CSS variables */
 body {
-  background-color: var(--color-bg-primary);
+  background: var(--page-bg);
+  background-attachment: fixed;
   color: var(--color-text-primary);
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-#campuSync-root-app {
-  background-color: var(--color-bg-primary);
+#camPulse-root-app {
+  background: var(--page-bg);
   color: var(--color-text-primary);
   min-height: 100vh;
+}
+
+/* 1. The Executive Canopy (Header) */
+.executive-canopy {
+  background: var(--header-bg) !important;
+}
+
+/* 3. Royal Iris & Midnight Dusk (Primary CTA Buttons & Active Tabs) */
+.btn-royal-iris {
+  background: linear-gradient(135deg, #3B49DF 0%, #4338CA 50%, #312E81 100%) !important;
+  color: #FFFFFF !important;
+  transition: all 0.2s ease;
+}
+.btn-royal-iris:hover {
+  filter: brightness(1.1);
+}
+.btn-royal-iris:active {
+  filter: brightness(0.95);
+}
+
+[data-theme="dark"] .btn-royal-iris,
+.dark .btn-royal-iris {
+  background: linear-gradient(135deg, #6E7BF5 0%, #5B63E6 50%, #4338CA 100%) !important;
+  color: #FFFFFF !important;
+}
+
+/* 4. The Aurelian Hairline (Borders, Dividers & Card Edges) */
+.gold-iris-border-beam,
+.aurelian-border-beam {
+  position: relative;
+  border: 1px solid transparent !important;
+  background-clip: padding-box, border-box !important;
+  background-origin: padding-box, border-box !important;
+  background-image: 
+    linear-gradient(to bottom, var(--color-card-bg), var(--color-card-bg)),
+    linear-gradient(135deg, rgba(212, 175, 55, 0.45) 0%, rgba(110, 123, 245, 0.25) 50%, rgba(255, 255, 255, 0.05) 100%) !important;
+  box-shadow: 0 0 16px -4px rgba(212, 175, 55, 0.08) !important;
+}
+
+.gold-divider {
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.3) 50%, transparent 100%);
+  height: 1px;
+}
+
+/* 1px Micro-Hairlines on Cards: Explicit border combined with faint inner rim light */
+.card-micro-hairline {
+  border: 1px solid var(--color-border-hairline) !important;
+  box-shadow: var(--card-inner-rim) !important;
+}
+
+/* Ambient Hero Banner Spotlight Glow */
+.ambient-hero-banner {
+  background: var(--banner-spotlight);
+  border: 1px solid var(--color-border-hairline);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Satin Badge Treatment with soft backdrop-blur-md */
+.satin-badge,
+.badge-satin {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 
 /* Dark mode utility adaptions using CSS variables */
@@ -92,7 +255,8 @@ body {
 }
 
 [data-theme="dark"] .bg-slate-50,
-[data-theme="dark"] .bg-slate-50\/50 {
+[data-theme="dark"] .bg-slate-50\/50,
+[data-theme="dark"] .bg-slate-50\/80 {
   background-color: var(--color-bg-tertiary) !important;
 }
 
@@ -147,7 +311,7 @@ body {
 }
 
 [data-theme="dark"] header#app-header {
-  background-color: var(--color-bg-header) !important;
+  background: var(--banner-spotlight) !important;
   border-color: var(--color-bg-header-border) !important;
 }
 

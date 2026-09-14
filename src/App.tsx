@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Header } from './components/common/Header';
 import { LandingPage } from './components/auth/LandingPage';
@@ -11,6 +11,10 @@ const AppContent: React.FC = () => {
   const { currentUser, isAuthenticated } = useApp();
   const [activeTab, setActiveTab] = useState<'student' | 'recruiter' | 'admin'>(currentUser.role);
 
+  useEffect(() => {
+    setActiveTab(currentUser.role);
+  }, [currentUser.role]);
+
   // If not authenticated, render the clean Landing Page with Candidate & Recruiter sign-in options
   if (!isAuthenticated) {
     return <LandingPage />;
@@ -22,7 +26,7 @@ const AppContent: React.FC = () => {
   const isAdmin = currentUser.role === 'admin';
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white" id="campuSync-root-app">
+    <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white" id="camPulse-root-app">
       {/* Navigation Header */}
       <Header activeTab={activeTab} setActiveTab={setActiveTab} />
 
@@ -39,7 +43,7 @@ const AppContent: React.FC = () => {
       <footer className="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="font-semibold text-slate-700">
-            CampuSync™ Campus Placement & Recruitment Management System
+            CamPulse™ Campus Placement & Recruitment Management System
           </p>
           <p className="text-[11px] text-slate-400">
             Single-Offer Compliance • Real-Time Skill Matching • Verified Application Pipelines

@@ -42,8 +42,10 @@ export interface User {
   studentId?: string; // If student
   password?: string;
   phone?: string;
-  designation?: string; // If recruiter
+  designation?: string; // If recruiter or placement cell officer
   yearOfStudying?: string; // If student (e.g. '3rd Year')
+  department?: string; // If placement cell officer
+  employeeId?: string; // If placement cell officer
 }
 
 export interface Student {

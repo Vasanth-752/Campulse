@@ -1038,7 +1038,7 @@ export const StudentSettings: React.FC<StudentSettingsProps> = ({ onNavigateToDr
             <div>
               <h2 className="text-sm font-bold text-rose-900">Delete Candidate Account</h2>
               <p className="text-xs text-rose-700/80 mt-1 max-w-xl">
-                Permanently remove your candidate profile, submitted applications, interview schedules, and placement offers from CampusSync. This action is irreversible.
+                Permanently remove your candidate profile, submitted applications, interview schedules, and placement offers from CamPulse. This action is irreversible.
               </p>
             </div>
           </div>

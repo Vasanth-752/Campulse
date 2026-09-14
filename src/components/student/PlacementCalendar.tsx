@@ -907,7 +907,7 @@ export const PlacementCalendar: React.FC<PlacementCalendarProps> = ({
                   <ArrowRight className="w-3 h-3" />
                 </button>
               ) : (
-                <span className="text-[11px] text-slate-400">Campus Sync Placement Automation</span>
+                <span className="text-[11px] text-slate-400">CamPulse Placement Automation</span>
               )}
 
               <button

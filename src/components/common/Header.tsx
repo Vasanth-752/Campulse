@@ -21,51 +21,53 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 bg-slate-900 border-b border-slate-800 text-white shadow-lg" id="app-header">
+    <header className="sticky top-0 z-30 bg-gradient-to-r from-[#FDFBF7] via-[#F8F9FD] to-[#F1F4FD] dark:from-[#05070B] dark:via-[#0C1124] dark:to-[#141A36] text-slate-900 dark:text-white border-b border-slate-200/80 dark:border-[#1C2436] shadow-xs relative" id="app-header">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           
           {/* Brand & Dynamic Role Portal Badge */}
-          <div className="flex items-center space-x-3">
-            <div className={`flex items-center justify-center w-10 h-10 rounded-xl shadow-md font-bold text-lg ${
-              currentUser.role === 'student'
-                ? 'bg-gradient-to-tr from-indigo-600 to-indigo-400 text-white shadow-indigo-500/20'
-                : currentUser.role === 'recruiter'
-                ? 'bg-gradient-to-tr from-emerald-600 to-teal-500 text-white shadow-emerald-500/20'
-                : 'bg-gradient-to-tr from-amber-600 to-amber-400 text-white shadow-amber-500/20'
-            }`}>
-              {currentUser.role === 'student' && <GraduationCap className="w-5 h-5" />}
-              {currentUser.role === 'recruiter' && <Briefcase className="w-5 h-5" />}
-              {currentUser.role === 'admin' && <ShieldCheck className="w-5 h-5" />}
+          <div className="flex items-center space-x-3.5">
+            {/* Logo Anchor with Ambient Logo Backlight & Metallic Gold Logo Mark */}
+            <div className="relative flex items-center justify-center shrink-0">
+              {/* Ambient Logo Backlight (Glow effect behind the logo mark) */}
+              <div className="absolute -inset-2 bg-[radial-gradient(ellipse_at_center,_rgba(245,197,66,0.18),_transparent_70%)] pointer-events-none rounded-full" />
+              
+              {/* Refined Metallic Gold Logo Mark */}
+              <div 
+                title="CamPulse Logo" 
+                className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#FFF0A3] via-[#D4AF37] to-[#8C6B1B] text-[#0B111D] shadow-[0_2px_12px_rgba(212,175,55,0.25)] border border-[#FFE082]/60 font-bold hover:scale-105 transition-transform duration-300"
+              >
+                <Building2 className="w-5 h-5 text-[#141731] drop-shadow-[0_1px_0_rgba(255,255,255,0.4)]" />
+              </div>
             </div>
 
             <div>
               <div className="flex items-center space-x-2">
-                <span className="font-bold text-base tracking-tight text-white">
-                  CampuSync
+                <span className="font-extrabold text-base tracking-tight text-slate-950 dark:text-white">
+                  CamPulse
                 </span>
                 
-                {/* Role Specific Isolated Badge */}
+                {/* Role-Portal Gradients Harmonized with Gold */}
                 {currentUser.role === 'student' && (
-                  <span className="px-2 py-0.5 text-[10px] font-bold bg-indigo-500/20 text-indigo-300 rounded-full border border-indigo-500/30 flex items-center gap-1">
+                  <span className="px-2.5 py-0.5 text-[10px] font-bold rounded-full flex items-center gap-1 backdrop-blur-md bg-gradient-to-r from-[#3B49DF]/20 to-[#6E7BF5]/20 text-[#2B35A0] dark:text-[#C7CEFC] border border-[#6E7BF5]/30 shadow-2xs">
                     <Lock className="w-2.5 h-2.5" /> Candidate
                   </span>
                 )}
 
                 {currentUser.role === 'recruiter' && (
-                  <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-300 rounded-full border border-emerald-500/30 flex items-center gap-1">
+                  <span className="px-2.5 py-0.5 text-[10px] font-bold rounded-full flex items-center gap-1 backdrop-blur-md bg-gradient-to-r from-[#0F766E]/20 to-[#10B981]/20 text-[#0F766E] dark:text-[#5EEAD4] border border-[#14B8A6]/30 shadow-2xs">
                     <Lock className="w-2.5 h-2.5" /> {currentCompany.name}
                   </span>
                 )}
 
                 {currentUser.role === 'admin' && (
-                  <span className="px-2 py-0.5 text-[10px] font-bold bg-amber-500/20 text-amber-300 rounded-full border border-amber-500/30 flex items-center gap-1">
+                  <span className="px-2.5 py-0.5 text-[10px] font-bold rounded-full flex items-center gap-1 backdrop-blur-md bg-gradient-to-r from-[#B45309]/20 to-[#F59E0B]/20 text-[#78350F] dark:text-[#FDE68A] border border-[#F59E0B]/30 shadow-2xs">
                     <ShieldCheck className="w-2.5 h-2.5" /> Placement Cell
                   </span>
                 )}
               </div>
 
-              <p className="text-[11px] text-slate-400 font-medium truncate max-w-[280px] sm:max-w-md">
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium truncate max-w-[280px] sm:max-w-md">
                 {currentUser.role === 'student' && currentStudent && (
                   <span>{currentStudent.branch} • {currentStudent.rollNumber} • CGPA {currentStudent.cgpa.toFixed(2)}</span>
                 )}
@@ -80,15 +82,15 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
           </div>
 
           {/* Navigation Controls */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2.5">
             
             {/* Admin only sub-tabs */}
             {currentUser.role === 'admin' && (
-              <div className="hidden md:flex items-center space-x-1 bg-slate-800 p-1 rounded-xl border border-slate-700">
+              <div className="hidden md:flex items-center space-x-1 bg-slate-200/80 dark:bg-slate-800 p-1 rounded-xl border border-slate-300/80 dark:border-slate-700">
                 <button
                   onClick={() => setActiveTab('admin')}
                   className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
-                    activeTab === 'admin' ? 'bg-amber-600 text-white' : 'text-slate-300 hover:text-white'
+                    activeTab === 'admin' ? 'bg-[#B45309] text-white shadow-2xs' : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Dashboard
@@ -96,19 +98,18 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               </div>
             )}
 
-
             {/* Global Theme Toggle Button */}
             <button
               onClick={toggleTheme}
               id="header-theme-toggle-btn"
               title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
               aria-label={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-              className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition border border-transparent hover:border-slate-700 relative group flex items-center justify-center"
+              className="p-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/80 transition border border-transparent hover:border-slate-300/70 dark:hover:border-slate-700 relative group flex items-center justify-center"
             >
               {theme === 'dark' ? (
                 <Sun className="w-5 h-5 text-amber-400 group-hover:rotate-45 transition-transform duration-300" />
               ) : (
-                <Moon className="w-5 h-5 text-indigo-300 group-hover:-rotate-12 transition-transform duration-300" />
+                <Moon className="w-5 h-5 text-[#3B49DF] group-hover:-rotate-12 transition-transform duration-300" />
               )}
             </button>
 
@@ -117,12 +118,12 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               <button
                 onClick={() => setIsNotifOpen(!isNotifOpen)}
                 id="header-notification-bell-btn"
-                className="relative p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition border border-transparent hover:border-slate-700"
+                className="relative p-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/80 transition border border-transparent hover:border-slate-300/70 dark:hover:border-slate-700"
                 aria-label="View notifications"
               >
                 <Bell className="w-5 h-5" />
                 {unreadNotifsCount > 0 && (
-                  <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-indigo-500 text-[10px] font-bold text-white shadow-sm ring-2 ring-slate-900">
+                  <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#3B49DF] text-[10px] font-bold text-white shadow-xs ring-2 ring-white dark:ring-[#090D16]">
                     {unreadNotifsCount}
                   </span>
                 )}
@@ -139,7 +140,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               onClick={resetToInitialData}
               id="reset-db-btn"
               title="Reset Sample Data"
-              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"
+              className="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
@@ -154,25 +155,25 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 aria-label="User Account & Settings Menu"
                 className={`flex items-center space-x-2.5 px-2.5 py-1.5 rounded-xl transition border ${
                   isUserMenuOpen 
-                    ? 'bg-slate-800 border-indigo-500/60 ring-2 ring-indigo-500/20 text-white' 
-                    : 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/70 text-slate-200 hover:text-white'
+                    ? 'bg-white dark:bg-slate-800 border-indigo-500/60 ring-2 ring-indigo-500/20 text-slate-900 dark:text-white' 
+                    : 'bg-white/70 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800 border-slate-300/80 dark:border-slate-700/70 text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white shadow-2xs'
                 }`}
               >
                 <div className="relative">
                   <img
                     src={currentUser.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'}
                     alt={currentUser.name}
-                    className="w-7 h-7 rounded-lg object-cover ring-1 ring-slate-600 shadow-xs"
+                    className="w-7 h-7 rounded-lg object-cover ring-1 ring-slate-300 dark:ring-slate-600 shadow-xs"
                   />
-                  <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-slate-900"></span>
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"></span>
                 </div>
                 <div className="text-left hidden sm:block">
-                  <p className="text-xs font-semibold text-white leading-tight truncate max-w-[130px]">{currentUser.name}</p>
-                  <p className="text-[10px] text-slate-400 font-medium">
+                  <p className="text-xs font-semibold text-slate-900 dark:text-white leading-tight truncate max-w-[130px]">{currentUser.name}</p>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
                     {currentUser.role === 'student' ? 'Candidate' : currentUser.role === 'recruiter' ? 'Recruiter' : 'Placement Cell'}
                   </p>
                 </div>
-                <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isUserMenuOpen ? 'rotate-180 text-indigo-400' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-200 ${isUserMenuOpen ? 'rotate-180 text-[#3B49DF] dark:text-[#6E7BF5]' : ''}`} />
               </button>
 
               {isUserMenuOpen && (
@@ -195,19 +196,19 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                       </div>
                       
                       <div className="mt-2.5 pt-2 border-t border-slate-200/60 flex items-center justify-between">
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-md uppercase border ${
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-[10px] font-bold rounded-full uppercase border backdrop-blur-md ${
                           currentUser.role === 'student'
-                            ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                            ? 'bg-[#3B49DF]/10 text-[#2B35A0] border-[#3B49DF]/20 dark:bg-[#6E7BF5]/15 dark:text-[#C7CEFC] dark:border-[#6E7BF5]/25'
                             : currentUser.role === 'recruiter'
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                            : 'bg-amber-50 text-amber-700 border-amber-200'
+                            ? 'bg-[#0D9488]/10 text-[#0F766E] border-[#0D9488]/20 dark:bg-[#14B8A6]/15 dark:text-[#5EEAD4] dark:border-[#14B8A6]/25'
+                            : 'bg-[#B45309]/10 text-[#78350F] border-[#B45309]/20 dark:bg-[#F59E0B]/15 dark:text-[#FDE68A] dark:border-[#F59E0B]/25'
                         }`}>
                           <Lock className="w-2.5 h-2.5" />
-                          {currentUser.role === 'student' ? 'Candidate' : currentUser.role === 'recruiter' ? 'Recruiter' : 'Admin'}
+                          {currentUser.role === 'student' ? 'Candidate' : currentUser.role === 'recruiter' ? 'Recruiter' : 'Placement Cell'}
                         </span>
                         
-                        <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                        <span className="text-[10px] text-[#059669] dark:text-[#34D399] font-semibold flex items-center gap-1">
+                          <CheckCircle2 className="w-3 h-3 text-[#059669] dark:text-[#34D399]" />
                           Verified
                         </span>
                       </div>
@@ -290,6 +291,13 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                             <p className="text-[10px] text-emerald-600 mt-0.5">{currentCompany.industry} • Tier {currentCompany.tier}</p>
                           </div>
                         )}
+
+                        {currentUser.role === 'admin' && (
+                          <div className="p-2.5 rounded-xl bg-amber-50/50 border border-amber-100/60 text-xs">
+                            <p className="text-[11px] font-semibold text-amber-950 truncate">{currentUser.department || 'Central Training & Placement Cell'}</p>
+                            <p className="text-[10px] text-amber-700 mt-0.5">{currentUser.employeeId ? `Staff ID: ${currentUser.employeeId}` : 'Institutional Placement Administration'}</p>
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -330,6 +338,9 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
 
         </div>
       </div>
+      
+      {/* 4. The Aurelian Hairline: Subtle Gold Divider along header rim */}
+      <div className="w-full bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent h-[1px] absolute bottom-0 left-0 right-0 pointer-events-none" />
     </header>
   );
 };

@@ -54,16 +54,16 @@ export const AdminDashboard: React.FC = () => {
     <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6" id="admin-dashboard-container">
       
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl text-white p-6 shadow-xl border border-slate-800 relative overflow-hidden" id="admin-banner-card">
+      <div className="ambient-hero-banner rounded-3xl text-white p-6 shadow-xs border border-[#1C2436] relative overflow-hidden" id="admin-banner-card">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center space-x-4">
-            <div className="w-16 h-16 rounded-2xl bg-indigo-600/30 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0 shadow-inner">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#92400E] to-[#B45309] border border-[#F59E0B]/30 flex items-center justify-center text-[#FDE68A] shrink-0 shadow-xs">
               <ShieldCheck className="w-8 h-8" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl font-bold text-white tracking-tight">Placement Cell & Executive Analytics</h1>
-                <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 text-xs font-semibold rounded-full border border-emerald-400/30">
+                <span className="px-2.5 py-0.5 backdrop-blur-md bg-[#B45309]/15 text-[#FDE68A] text-xs font-semibold rounded-full border border-[#F59E0B]/30">
                   Batch of 2026 Active
                 </span>
               </div>
@@ -78,7 +78,7 @@ export const AdminDashboard: React.FC = () => {
             <button
               onClick={exportPlacedRosterCSV}
               id="download-placed-roster-csv-btn"
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/30 transition flex items-center space-x-1.5"
+              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-xs transition flex items-center space-x-1.5"
             >
               <Download className="w-4 h-4" />
               <span>Download Placed Roster CSV</span>
@@ -87,7 +87,7 @@ export const AdminDashboard: React.FC = () => {
             <button
               onClick={() => exportApplicantsCSV()}
               id="download-full-applicants-csv-btn"
-              className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold border border-slate-700 transition flex items-center space-x-1.5"
+              className="px-4 py-2 bg-slate-800/80 hover:bg-slate-700/80 text-white rounded-xl text-xs font-semibold border border-slate-700/80 transition flex items-center space-x-1.5 shadow-xs"
             >
               <Download className="w-4 h-4 text-slate-300" />
               <span>Export All Applicants</span>
@@ -97,7 +97,7 @@ export const AdminDashboard: React.FC = () => {
 
         {/* High-Level Executive Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-slate-800 text-xs">
-          <div className="bg-slate-800/50 p-3.5 rounded-xl border border-slate-700/50">
+          <div className="bg-[#0F1420]/80 p-3.5 rounded-xl border border-[#1C2436] shadow-xs">
             <span className="text-slate-400 block text-[11px]">Overall Placement Rate</span>
             <div className="flex items-baseline gap-2 mt-0.5">
               <span className="text-2xl font-black text-emerald-400">{placementRate}%</span>
@@ -105,17 +105,17 @@ export const AdminDashboard: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-slate-800/50 p-3.5 rounded-xl border border-slate-700/50">
+          <div className="bg-[#0F1420]/80 p-3.5 rounded-xl border border-[#1C2436] shadow-xs">
             <span className="text-slate-400 block text-[11px]">Highest CTC Offered</span>
-            <span className="text-2xl font-black text-indigo-300 mt-0.5 block">{highestCtc} <span className="text-xs font-bold text-slate-400">LPA</span></span>
+            <span className="text-2xl font-black text-[#C7CEFC] mt-0.5 block">{highestCtc} <span className="text-xs font-bold text-slate-400">LPA</span></span>
           </div>
 
-          <div className="bg-slate-800/50 p-3.5 rounded-xl border border-slate-700/50">
+          <div className="bg-[#0F1420]/80 p-3.5 rounded-xl border border-[#1C2436] shadow-xs">
             <span className="text-slate-400 block text-[11px]">Average CTC Package</span>
             <span className="text-2xl font-black text-white mt-0.5 block">{avgCtc} <span className="text-xs font-bold text-slate-400">LPA</span></span>
           </div>
 
-          <div className="bg-slate-800/50 p-3.5 rounded-xl border border-slate-700/50">
+          <div className="bg-[#0F1420]/80 p-3.5 rounded-xl border border-[#1C2436] shadow-xs">
             <span className="text-slate-400 block text-[11px]">Active Corporate Drives</span>
             <span className="text-2xl font-black text-amber-300 mt-0.5 block">{drives.length}</span>
           </div>

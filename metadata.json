@@ -1,5 +1,5 @@
 {
-  "name": "CampuSync",
+  "name": "CamPulse",
   "description": "Campus Placement and Recruitment Management Portal with multi-role access, resume skill matching, interview scheduling, real-time notifications, and placement analytics.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

@@ -30,7 +30,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-semibold tracking-wide">Automated Institutional Email Dispatch</h3>
-              <p className="text-xs text-slate-400">CampuSync SMTP Relay • Transport Security: TLS 1.3</p>
+              <p className="text-xs text-slate-400">CamPulse SMTP Relay • Transport Security: TLS 1.3</p>
             </div>
           </div>
           <button 
@@ -46,7 +46,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({
         <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 space-y-2 text-xs text-slate-600">
           <div className="flex items-center justify-between">
             <div>
-              <span className="font-semibold text-slate-700">From:</span> CampuSync Placement Portal &lt;notifications@placement.university.edu&gt;
+              <span className="font-semibold text-slate-700">From:</span> CamPulse Placement Portal &lt;notifications@placement.university.edu&gt;
             </div>
             <span className="inline-flex items-center text-emerald-600 font-medium gap-1 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
               <ShieldCheck className="w-3.5 h-3.5" /> DKIM Verified
@@ -68,10 +68,10 @@ export const EmailModal: React.FC<EmailModalProps> = ({
         <div className="p-6 overflow-y-auto space-y-4 text-sm text-slate-800 flex-1">
           <div className="flex items-center space-x-2.5 pb-3 border-b border-slate-100">
             <div className="w-7 h-7 rounded bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">
-              CS
+              CP
             </div>
             <div>
-              <p className="font-bold text-slate-900 leading-tight">CampuSync Enterprise Campus Network</p>
+              <p className="font-bold text-slate-900 leading-tight">CamPulse Enterprise Campus Network</p>
               <p className="text-xs text-slate-500">Office of Corporate Relations & Career Services</p>
             </div>
           </div>

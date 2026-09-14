@@ -90,22 +90,20 @@ export const StudentDashboard: React.FC = () => {
     <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6" id="student-portal-container">
       
       {/* Top Banner / Student Academic Profile Card */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl text-white p-6 shadow-xl border border-slate-800 relative overflow-hidden" id="student-profile-card">
-        <div className="absolute right-0 top-0 translate-x-10 -translate-y-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
+      <div className="bg-gradient-to-r from-[#1E293B] via-[#1E1B4B] to-[#3B49DF] rounded-3xl text-white p-6 shadow-xs border border-[#6E7BF5]/30 relative overflow-hidden aurelian-border-beam" id="student-profile-card">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="flex items-start sm:items-center space-x-4">
-            <div className="w-16 h-16 rounded-2xl bg-indigo-600/30 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0 shadow-inner">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#3B49DF] to-[#6E7BF5] border border-[#6E7BF5]/30 flex items-center justify-center text-white shrink-0 shadow-xs">
               <GraduationCap className="w-8 h-8" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl font-bold tracking-tight text-white">{currentStudent.name}</h1>
-                <span className="px-2.5 py-0.5 bg-indigo-500/20 text-indigo-300 text-xs font-semibold rounded-full border border-indigo-400/30">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold backdrop-blur-md bg-gradient-to-r from-[#3B49DF]/20 to-[#6E7BF5]/20 text-[#C7CEFC] border border-[#6E7BF5]/30">
                   {currentStudent.rollNumber}
                 </span>
                 {currentStudent.isOfferLocked && (
-                  <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 text-xs font-semibold rounded-full border border-emerald-400/30 flex items-center gap-1">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold backdrop-blur-md bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 flex items-center gap-1">
                     <Award className="w-3.5 h-3.5" /> Placed
                   </span>
                 )}
@@ -118,7 +116,7 @@ export const StudentDashboard: React.FC = () => {
                 <span>•</span>
                 <span>Backlogs: <strong className="text-white">{currentStudent.backlogs}</strong></span>
                 <span>•</span>
-                <span>Skills: <strong className="text-indigo-300">{currentStudent.skills.length}</strong></span>
+                <span>Skills: <strong className="text-[#C7CEFC]">{currentStudent.skills.length}</strong></span>
               </div>
             </div>
           </div>
@@ -128,26 +126,26 @@ export const StudentDashboard: React.FC = () => {
             <button
               onClick={() => setActiveSection('settings')}
               id="top-banner-settings-btn"
-              className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold border border-slate-700 transition flex items-center space-x-1.5 shadow-md"
+              className="px-3.5 py-2 bg-slate-800/80 hover:bg-slate-700/80 text-white rounded-xl text-xs font-semibold border border-slate-700/80 transition flex items-center space-x-1.5 shadow-xs"
               title="Candidate Account Settings"
             >
-              <Settings className="w-4 h-4 text-indigo-400" />
+              <Settings className="w-4 h-4 text-indigo-300" />
               <span>Account Settings</span>
             </button>
 
             <button
               onClick={() => setActiveSection('calendar')}
               id="top-banner-calendar-btn"
-              className="px-3.5 py-2 bg-slate-800/80 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold border border-slate-700 shadow-md transition flex items-center space-x-2"
+              className="px-3.5 py-2 bg-slate-800/80 hover:bg-slate-700/80 text-white rounded-xl text-xs font-semibold border border-slate-700/80 shadow-xs transition flex items-center space-x-2"
             >
-              <Calendar className="w-4 h-4 text-indigo-400" />
+              <Calendar className="w-4 h-4 text-indigo-300" />
               <span>Calendar {scheduledRoundsCount > 0 ? `(${scheduledRoundsCount})` : ''}</span>
             </button>
 
             <button
               onClick={() => setIsResumeModalOpen(true)}
               id="open-resume-parser-btn"
-              className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow-md shadow-indigo-600/30 transition flex items-center space-x-2"
+              className="px-3.5 py-2 bg-gradient-to-br from-[#3B49DF] via-[#4338CA] to-[#312E81] dark:from-[#6E7BF5] dark:via-[#5B63E6] dark:to-[#4338CA] hover:brightness-110 active:brightness-95 text-white rounded-xl text-xs font-semibold shadow-xs transition flex items-center space-x-2"
             >
               <BookOpen className="w-4 h-4" />
               <span>Skills ({currentStudent.skills.length})</span>
@@ -157,7 +155,7 @@ export const StudentDashboard: React.FC = () => {
               <button
                 onClick={() => setActiveSection('offers')}
                 id="view-offers-badge-btn"
-                className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-semibold shadow-md shadow-emerald-600/30 transition flex items-center space-x-1.5"
+                className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-semibold shadow-xs transition flex items-center space-x-1.5"
               >
                 <Award className="w-4 h-4" />
                 <span>Offers ({myOffers.length})</span>
@@ -579,12 +577,12 @@ export const StudentDashboard: React.FC = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-base font-bold text-slate-900">{app.companyName}</h3>
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold backdrop-blur-md ${
                         app.status === 'Offer Extended' || app.status === 'Offer Accepted'
-                          ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                          ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30'
                           : app.status === 'Rejected'
-                          ? 'bg-rose-100 text-rose-800 border border-rose-200'
-                          : 'bg-indigo-100 text-indigo-800 border border-indigo-200'
+                          ? 'bg-rose-500/15 text-rose-800 dark:text-rose-300 border border-rose-500/30'
+                          : 'bg-[#3B49DF]/10 text-[#2B35A0] dark:bg-[#6E7BF5]/15 dark:text-[#C7CEFC] border border-[#3B49DF]/20'
                       }`}>
                         {app.status}
                       </span>
@@ -593,7 +591,7 @@ export const StudentDashboard: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-4 text-xs text-slate-500">
-                    <span>Match: <strong className="text-indigo-600">{app.matchScore}%</strong></span>
+                    <span>Match: <strong className="text-[#3B49DF] dark:text-[#6E7BF5]">{app.matchScore}%</strong></span>
                     <span>Applied: {new Date(app.appliedAt).toLocaleDateString()}</span>
                   </div>
                 </div>
@@ -610,12 +608,12 @@ export const StudentDashboard: React.FC = () => {
                         key={round.id}
                         className={`p-3.5 rounded-xl border flex flex-col justify-between space-y-2.5 ${
                           round.status === 'Cleared'
-                            ? 'bg-emerald-50/70 border-emerald-200'
+                            ? 'bg-emerald-50/70 border-emerald-200 dark:bg-emerald-950/20 dark:border-emerald-800/40'
                             : round.status === 'Scheduled'
-                            ? 'bg-indigo-50/70 border-indigo-200 ring-1 ring-indigo-300'
+                            ? 'bg-sky-50/70 border-sky-200 dark:bg-sky-950/20 dark:border-sky-800/40 ring-1 ring-sky-300'
                             : round.status === 'Eliminated'
-                            ? 'bg-rose-50/70 border-rose-200'
-                            : 'bg-slate-50 border-slate-200'
+                            ? 'bg-rose-50/70 border-rose-200 dark:bg-rose-950/20 dark:border-rose-800/40'
+                            : 'bg-slate-50 border-slate-200 dark:bg-slate-800/50 dark:border-slate-700/50'
                         }`}
                       >
                         <div>
@@ -623,14 +621,14 @@ export const StudentDashboard: React.FC = () => {
                             <span className="text-[10px] font-bold text-slate-600 uppercase">
                               Round {round.roundNumber}
                             </span>
-                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold backdrop-blur-md ${
                               round.status === 'Cleared'
                                 ? 'bg-emerald-600 text-white'
                                 : round.status === 'Scheduled'
-                                ? 'bg-indigo-600 text-white'
+                                ? 'bg-sky-600 text-white'
                                 : round.status === 'Eliminated'
                                 ? 'bg-rose-600 text-white'
-                                : 'bg-slate-200 text-slate-700'
+                                : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300'
                             }`}>
                               {round.status}
                             </span>
@@ -707,7 +705,7 @@ export const StudentDashboard: React.FC = () => {
               <div 
                 key={offer.id}
                 id={`offer-card-${offer.id}`}
-                className="bg-white rounded-2xl border-2 border-emerald-200 p-6 shadow-md space-y-4 relative overflow-hidden"
+                className="bg-white dark:bg-[#0F1420] rounded-2xl border-2 border-emerald-500/40 p-6 shadow-md space-y-4 relative overflow-hidden aurelian-border-beam"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
