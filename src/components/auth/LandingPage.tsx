@@ -3,7 +3,7 @@ import {
   Building2, GraduationCap, Briefcase, ShieldCheck, 
   ArrowRight, ArrowLeft, Mail, Lock, UserPlus, LogIn, 
   CheckCircle2, Building, Sparkles, User, KeyRound, Award, BookOpen,
-  Sun, Moon, Shield
+  Shield
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Branch } from '../../types';
@@ -20,9 +20,7 @@ export const LandingPage: React.FC = () => {
     ssoLogin, 
     loginAs, 
     companies, 
-    users, 
-    theme, 
-    toggleTheme 
+    users
   } = useApp();
 
   // Navigation view state
@@ -251,21 +249,6 @@ export const LandingPage: React.FC = () => {
                 <span>Switch Portal</span>
               </button>
             )}
-
-            {/* Global Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              id="landing-theme-toggle-btn"
-              title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode (CSS Variables)`}
-              aria-label={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-              className="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#161D2E] transition border border-transparent hover:border-slate-300 dark:hover:border-[#1C2436] flex items-center justify-center group"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400 group-hover:rotate-45 transition-transform duration-300" />
-              ) : (
-                <Moon className="w-4 h-4 text-[#3B49DF] group-hover:-rotate-12 transition-transform duration-300" />
-              )}
-            </button>
 
             {/* 5. Role-Portal: Admin / TPO Portal (Imperial Gold & Smoked Bronze) */}
             <button

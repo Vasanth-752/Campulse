@@ -66,62 +66,10 @@
   --color-sky-700: #0369A1;
 }
 
-:root {
-  /* Surfaces & Neutrals (Porcelain & Obsidian - Light Mode) */
-  --color-bg-primary: #F8F9FC;
-  --color-bg-secondary: #FFFFFF;
-  --color-bg-tertiary: #F1F4F9;
-  --color-bg-elevated: #F1F4F9;
-  --color-bg-input: #FFFFFF;
-  --color-bg-header: #FDFBF7;
-  --color-bg-header-border: #E5E9F0;
-  --color-bg-hover: #F1F4F9;
-  
-  --color-text-primary: #0B111D;
-  --color-text-secondary: #455268;
-  --color-text-muted: #6F7E95;
-  --color-text-subtle: #8F9EAF;
-  
-  --color-border-primary: #E5E9F0;
-  --color-border-hairline: #E5E9F0;
-  --color-border-secondary: #CBD3E1;
-  --color-border-active: #CBD3E1;
-  --color-border-subtle: #F1F4F9;
-  
-  --color-card-bg: #FFFFFF;
-  --color-card-border: #E5E9F0;
-  --color-card-header: #F8F9FC;
-  
-  /* Primary Brand & Accents (Royal Iris - Light Mode) */
-  --color-accent: #3B49DF;
-  --color-accent-hover: #2F3AB2;
-  --color-accent-surface: #F2F4FE;
-  --color-accent-light: #F2F4FE;
-  --color-accent-text: #262E8A;
-  --color-accent-border: #D4D9FB;
-  
-  /* Functional & Semantic Tokens - Light Mode */
-  --color-success: #059669;
-  --color-warning: #C27803;
-  --color-danger: #E11D48;
-  --color-info: #0284C7;
-
-  /* The Twilight Veil (Light Mode Subtle Canvas Gradient) */
-  --page-bg: linear-gradient(180deg, #FFFFFF 0%, #F8F9FC 50%, #F1F3FA 100%);
-  --header-bg: linear-gradient(90deg, #FDFBF7 0%, #F8F9FD 50%, #F1F4FD 100%);
-
-  /* Micro-hairlines faint inner rim light */
-  --card-inner-rim: inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
-  --banner-spotlight: radial-gradient(600px circle at 50% -20%, rgba(110, 123, 245, 0.15), transparent 70%), #090D16;
-
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03);
-  --shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.04);
-  --shadow-lg: 0 4px 6px -2px rgb(0 0 0 / 0.05);
-}
-
+:root,
 [data-theme="dark"],
 .dark {
-  /* Surfaces & Neutrals (Obsidian - Dark Mode) */
+  /* Surfaces & Neutrals (Obsidian - Dark Mode Enforced) */
   --color-bg-primary: #080B11;
   --color-bg-secondary: #0F1420;
   --color-bg-tertiary: #161D2E;

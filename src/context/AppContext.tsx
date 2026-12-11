@@ -183,10 +183,10 @@ interface AppContextType {
   getOutlookCalendarUrl: (title: string, description: string, startTime: string, durationMinutes?: number, location?: string) => string;
   downloadIcsFile: (title: string, description: string, startTime: string, durationMinutes?: number, location?: string) => void;
 
-  // Global Theme
-  theme: 'light' | 'dark';
+  // Global Theme (Dark mode only)
+  theme: 'dark';
   toggleTheme: () => void;
-  setTheme: (theme: 'light' | 'dark') => void;
+  setTheme: (theme: 'dark') => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -198,43 +198,27 @@ const getSavedStorage = (suffix: string) => {
 };
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Theme state
-  const [theme, setThemeState] = useState<'light' | 'dark'>(() => {
-    try {
-      const savedTheme = localStorage.getItem('campulse_theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') {
-        return savedTheme;
-      }
-      if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
-    } catch {
-      // ignore
-    }
-    return 'light';
-  });
+  // Theme state: Exclusively dark mode (light mode temporarily removed)
+  const theme = 'dark' as const;
 
-  // Apply theme to document root
+  // Apply dark theme unconditionally to document root
   useEffect(() => {
     try {
-      document.documentElement.setAttribute('data-theme', theme);
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      localStorage.setItem('campulse_theme', theme);
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
+      localStorage.setItem('campulse_theme', 'dark');
     } catch {
       // ignore
     }
-  }, [theme]);
+  }, []);
 
   const toggleTheme = () => {
-    setThemeState(prev => (prev === 'light' ? 'dark' : 'light'));
+    // Light mode temporarily disabled - dark mode enforced
   };
 
-  const setTheme = (newTheme: 'light' | 'dark') => {
-    setThemeState(newTheme);
+  const setTheme = () => {
+    // Light mode temporarily disabled - dark mode enforced
   };
 
   // Load authentication session state

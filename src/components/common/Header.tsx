@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Building2, GraduationCap, Briefcase, ShieldCheck, Bell, RefreshCw, 
-  ChevronDown, ChevronRight, LogOut, Lock, Sun, Moon, Settings, User, Shield, CheckCircle2
+  ChevronDown, ChevronRight, LogOut, Lock, Settings, User, Shield, CheckCircle2
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { NotificationDropdown } from './NotificationDropdown';
@@ -14,7 +14,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
   const { 
     currentUser, unreadNotifsCount, resetToInitialData, 
-    logout, currentCompany, currentStudent, theme, toggleTheme,
+    logout, currentCompany, currentStudent,
     navigateToSettings 
   } = useApp();
   const [isNotifOpen, setIsNotifOpen] = useState(false);
@@ -97,21 +97,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 </button>
               </div>
             )}
-
-            {/* Global Theme Toggle Button */}
-            <button
-              onClick={toggleTheme}
-              id="header-theme-toggle-btn"
-              title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-              aria-label={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-              className="p-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/80 transition border border-transparent hover:border-slate-300/70 dark:hover:border-slate-700 relative group flex items-center justify-center"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-5 h-5 text-amber-400 group-hover:rotate-45 transition-transform duration-300" />
-              ) : (
-                <Moon className="w-5 h-5 text-[#3B49DF] group-hover:-rotate-12 transition-transform duration-300" />
-              )}
-            </button>
 
             {/* Notifications Bell */}
             <div className="relative">
@@ -221,29 +206,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                       </p>
 
                       <div className="space-y-1">
-                        {/* Theme Toggle Setting */}
-                        <button
-                          onClick={() => {
-                            toggleTheme();
-                          }}
-                          id="user-menu-theme-toggle-btn"
-                          className="w-full text-left p-2.5 rounded-xl text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between transition group"
-                        >
-                          <div className="flex items-center space-x-2.5">
-                            <div className="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-indigo-50 text-slate-600 group-hover:text-indigo-600 flex items-center justify-center transition">
-                              {theme === 'dark' ? (
-                                <Sun className="w-3.5 h-3.5 text-amber-500" />
-                              ) : (
-                                <Moon className="w-3.5 h-3.5 text-indigo-600" />
-                              )}
-                            </div>
-                            <span className="font-medium text-slate-700 group-hover:text-slate-900">Appearance Mode</span>
-                          </div>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 uppercase">
-                            {theme === 'dark' ? 'Dark' : 'Light'}
-                          </span>
-                        </button>
-
                         {/* Navigate to Profile & Settings */}
                         <button
                           onClick={() => {

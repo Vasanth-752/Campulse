@@ -26,7 +26,7 @@ const AppContent: React.FC = () => {
   const isAdmin = currentUser.role === 'admin';
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white" id="camPulse-root-app">
+    <div className="min-h-screen bg-[#080B11] text-[#F5F7FA] flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white" id="camPulse-root-app">
       {/* Navigation Header */}
       <Header activeTab={activeTab} setActiveTab={setActiveTab} />
 
@@ -40,9 +40,9 @@ const AppContent: React.FC = () => {
       </main>
 
       {/* Global Compact Footer */}
-      <footer className="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+      <footer className="bg-[#0F1420] border-t border-[#1C2436] py-6 text-center text-xs text-slate-400">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="font-semibold text-slate-700">
+          <p className="font-semibold text-slate-200">
             CamPulse™ Campus Placement & Recruitment Management System
           </p>
           <p className="text-[11px] text-slate-400">
